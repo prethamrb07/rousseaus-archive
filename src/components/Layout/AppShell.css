@@ -1,0 +1,144 @@
+/* =============================================
+   AppShell — Cinematic Layout
+   ============================================= */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #000;
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 110%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 10%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 90% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+    #000;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hide global gradient over the main panel when video background is active */
+.app-shell-main.has-video-bg::before {
+  content: none;
+}
+
+.app-shell-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin-left var(--duration-slow) var(--ease-out);
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.app-shell-main.has-video-bg {
+  overflow-x: hidden;
+  background: #030303;
+}
+
+.app-shell-main.collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.app-shell-shader-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--sidebar-width);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #030303;
+  transition: left var(--duration-slow) var(--ease-out);
+}
+
+.app-shell-main.collapsed .app-shell-shader-backdrop {
+  left: var(--sidebar-collapsed-width);
+}
+
+.shader-background-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-shell-content {
+  padding: var(--space-8);
+  padding-top: calc(var(--header-height) + var(--space-8));
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.has-video-bg .header {
+  z-index: var(--z-sticky);
+}
+
+.view-container {
+  width: 100%;
+}
+
+.placeholder-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-4);
+  color: var(--color-text-tertiary);
+}
+
+.placeholder-view-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.placeholder-view h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+
+.placeholder-view p {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  max-width: 400px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .app-shell-main,
+  .app-shell-main.collapsed {
+    margin-left: 0;
+  }
+
+  .app-shell-shader-backdrop,
+  .app-shell-main.collapsed .app-shell-shader-backdrop {
+    left: 0;
+  }
+
+  .app-shell-content {
+    padding: var(--space-4);
+    padding-top: calc(var(--header-height) + var(--space-4));
+  }
+}

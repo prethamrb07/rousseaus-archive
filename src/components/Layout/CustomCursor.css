@@ -1,0 +1,176 @@
+/* Fine-pointer devices use the reticle as the only cursor. */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+body.focus-lock-active,
+body.focus-lock-active * {
+  cursor: auto !important;
+}
+
+body.focus-lock-active button,
+body.focus-lock-active [role="button"] {
+  cursor: pointer !important;
+}
+
+.custom-cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.custom-cursor-root.visible {
+  opacity: 1;
+}
+
+body.focus-lock-active .custom-cursor-root,
+body.focus-lock-active .custom-cursor-root.visible {
+  opacity: 0;
+}
+
+.custom-cursor-trail,
+.custom-cursor-ring,
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Lagging outer glow */
+.custom-cursor-trail {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.07) 45%,
+    transparent 70%
+  );
+  filter: blur(4px);
+  transition: width 0.35s ease, height 0.35s ease, margin 0.35s ease, opacity 0.35s ease;
+}
+
+/* Main futuristic reticle */
+.custom-cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  color: rgba(235, 235, 235, 0.75);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.26)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.14));
+  transition:
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s ease;
+}
+
+.custom-cursor-svg {
+  width: 100%;
+  height: 100%;
+  animation: cursor-orbit-spin 8s linear infinite;
+}
+
+.custom-cursor-hex {
+  opacity: 0.7;
+}
+
+.custom-cursor-orbit {
+  transform-origin: center;
+  animation: cursor-orbit-spin 4s linear infinite reverse;
+}
+
+@keyframes cursor-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Center core */
+.custom-cursor-dot {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 8px rgba(255, 255, 255, 0.24);
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    margin 0.3s ease;
+}
+
+/* Moving — slightly brighter */
+.custom-cursor-root.visible .custom-cursor-ring {
+  color: rgba(235, 235, 235, 0.85);
+}
+
+/* Hover interactive elements */
+.custom-cursor-root.hovering .custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.34)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
+
+.custom-cursor-root.hovering .custom-cursor-trail {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.custom-cursor-root.hovering .custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+}
+
+/* Click */
+.custom-cursor-root.pressing .custom-cursor-ring {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  color: rgba(245, 245, 245, 0.85);
+}
+
+.custom-cursor-root.pressing .custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: rgba(245, 245, 245, 0.95);
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 0.4),
+    0 0 10px rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-svg,
+  .custom-cursor-orbit {
+    animation: none;
+  }
+
+  .custom-cursor-trail,
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    transition: none;
+  }
+}
